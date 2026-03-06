@@ -1,6 +1,170 @@
+// import { Link } from 'react-router-dom';
+// import { Heart, Users, Clock, Award, Home as HomeIcon, FileText, CheckCircle, Star, ArrowRight } from 'lucide-react';
+// import { packages } from '../data/packages';
+// import { testimonials } from '../data/testimonials';
+// import { useCart } from '../context/CartContext';
 
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+// const Home = () => {
+//   const { addToCart } = useCart();
+
+//   const handleAddToCart = (pkg: typeof packages[0]) => {
+//     addToCart({
+//       id: pkg.id,
+//       name: pkg.name,
+//       price: pkg.price,
+//       type: 'package',
+//       tests: pkg.tests,
+//     });
+//   };
+
+//   const features = [
+//     { icon: Award, title: 'Certified Technicians', description: 'Trained professionals with years of experience' },
+//     { icon: HomeIcon, title: 'At-Home Sample Collection', description: 'Convenient doorstep service' },
+//     { icon: Clock, title: 'Fast & Accurate Reports', description: 'Results within 24-48 hours' },
+//     { icon: Heart, title: 'Affordable Pricing', description: 'Quality diagnostics at competitive rates' },
+//     { icon: CheckCircle, title: 'NABL Partnered Labs', description: 'Accredited laboratories' },
+//     { icon: Users, title: '24/7 Support', description: 'Always available to assist' },
+//   ];
+
+//   const steps = [
+//     { number: '01', title: 'Book your package', description: 'Choose from our health packages' },
+//     { number: '02', title: 'Home visit for sample collection', description: 'Our technician visits you' },
+//     { number: '03', title: 'Download your report', description: 'Access results online' },
+//   ];
+
+//   const popularPackages = packages.slice(0, 6);
+
+//   return (
+//     <div className="min-h-screen">
+//       <section className="relative bg-gradient-to-br from-blue-50 to-green-50 py-20">
+//         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//           <div className="text-center max-w-4xl mx-auto">
+//             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+//               Comprehensive Diagnostic Services at <span className="text-[#0A7DCF]">Your Convenience</span>
+//             </h1>
+//             <p className="text-xl text-gray-600 mb-8">
+//               Accurate tests, home sample collection, expert care — designed for your well-being.
+//             </p>
+//             <div className="flex flex-col sm:flex-row justify-center gap-4">
+//               <Link to="/packages" className="bg-[#0A7DCF] hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold transition-all inline-flex items-center justify-center">
+//                 Explore Packages <ArrowRight className="ml-2 w-5 h-5" />
+//               </Link>
+//               <Link to="/contact" className="bg-[#0EB39C] hover:bg-green-700 text-white px-8 py-4 rounded-lg font-semibold transition-all inline-flex items-center justify-center">
+//                 Book Now
+//               </Link>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       <section className="py-16 bg-white">
+//         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//           <div className="text-center mb-12">
+//             <h2 className="text-4xl font-bold text-gray-900 mb-4">Popular Health Packages</h2>
+//             <p className="text-lg text-gray-600">Comprehensive health screening packages tailored to your needs</p>
+//           </div>
+
+//           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+//             {popularPackages.map((pkg) => (
+//               <div key={pkg.id} className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-xl transition-all">
+//                 <h3 className="text-2xl font-bold text-gray-900 mb-2">{pkg.name}</h3>
+//                 <p className="text-gray-600 text-sm mb-4">{pkg.description}</p>
+//                 <div className="mb-4">
+//                   <p className="text-sm text-gray-500 mb-2">Includes {pkg.tests.length} tests:</p>
+//                   <ul className="text-sm text-gray-600 space-y-1">
+//                     {pkg.tests.slice(0, 3).map((test, index) => (
+//                       <li key={index} className="flex items-start">
+//                         <CheckCircle className="w-4 h-4 text-[#0EB39C] mr-2 mt-0.5 flex-shrink-0" />
+//                         {test}
+//                       </li>
+//                     ))}
+//                     {pkg.tests.length > 3 && <li className="text-[#0A7DCF] font-medium">+{pkg.tests.length - 3} more tests</li>}
+//                   </ul>
+//                 </div>
+//                 <div className="flex items-end justify-between mb-4">
+//                   <p className="text-3xl font-bold text-[#0A7DCF]">₹{pkg.price}</p>
+//                 </div>
+//                 <div className="flex flex-col sm:flex-row gap-2">
+//                   <Link to="/packages" className="flex-1 border border-[#0A7DCF] text-[#0A7DCF] px-4 py-2 rounded-lg font-semibold hover:bg-blue-50 transition-colors text-center">
+//                     View Details
+//                   </Link>
+//                   <button onClick={() => handleAddToCart(pkg)} className="flex-1 bg-[#0EB39C] hover:bg-green-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors">
+//                     Add to Cart
+//                   </button>
+//                 </div>
+//               </div>
+//             ))}
+//           </div>
+//         </div>
+//       </section>
+
+//       <section className="py-16 bg-gray-50">
+//         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//           <div className="text-center mb-12">
+//             <h2 className="text-4xl font-bold text-gray-900 mb-4">Why Choose Us</h2>
+//           </div>
+//           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+//             {features.map((feature, index) => (
+//               <div key={index} className="bg-white rounded-xl p-6 hover:shadow-lg transition-all">
+//                 <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+//                   <feature.icon className="w-8 h-8 text-[#0A7DCF]" />
+//                 </div>
+//                 <h3 className="text-xl font-bold text-gray-900 mb-2">{feature.title}</h3>
+//                 <p className="text-gray-600">{feature.description}</p>
+//               </div>
+//             ))}
+//           </div>
+//         </div>
+//       </section>
+
+//       <section className="py-16 bg-white">
+//         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//           <div className="text-center mb-12">
+//             <h2 className="text-4xl font-bold text-gray-900 mb-4">How It Works</h2>
+//           </div>
+//           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+//             {steps.map((step, index) => (
+//               <div key={index} className="relative">
+//                 <div className="bg-gradient-to-br from-[#0A7DCF] to-[#0EB39C] rounded-xl p-8 text-white">
+//                   <div className="text-5xl font-bold opacity-20 mb-4">{step.number}</div>
+//                   <h3 className="text-2xl font-bold mb-3">{step.title}</h3>
+//                   <p className="text-blue-50">{step.description}</p>
+//                 </div>
+//               </div>
+//             ))}
+//           </div>
+//         </div>
+//       </section>
+
+//       <section className="py-16 bg-gray-50">
+//         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//           <div className="text-center mb-12">
+//             <h2 className="text-4xl font-bold text-gray-900 mb-4">What Our Customers Say</h2>
+//           </div>
+//           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+//             {testimonials.map((testimonial) => (
+//               <div key={testimonial.id} className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+//                 <div className="flex mb-4">
+//                   {[...Array(testimonial.rating)].map((_, i) => (
+//                     <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+//                   ))}
+//                 </div>
+//                 <p className="text-gray-600 mb-4 italic">"{testimonial.content}"</p>
+//                 <p className="text-gray-900 font-semibold">— {testimonial.name}</p>
+//               </div>
+//             ))}
+//           </div>
+//         </div>
+//       </section>
+//     </div>
+//   );
+// };
+
+// export default Home;
+
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Award,
   Star,
@@ -12,10 +176,10 @@ import {
   Shield,
   Home as HomeIcon,
   Search,
-  Droplet,           // ← Fixed: Added this import
+  Droplet,
 } from 'lucide-react';
 
-// ── Hero Content ──────────────────────────────────────────────────────────
+// ── Page Configuration (easy to edit) ──────────────────────────────────────
 const HERO_DESCRIPTION =
   "Experience healthcare excellence with our comprehensive diagnostic services. From routine checkups to specialized tests, we're committed to your health journey with precision, care, and convenience.";
 
@@ -25,7 +189,6 @@ const HERO_IMAGES = [
   "https://images.unsplash.com/photo-1615486511484-92d172cc0d98?auto=format&fit=crop&q=80&w=1200",
 ];
 
-// ── Packages, Features, Steps, Testimonials ───────────────────────────────
 const PACKAGES = [
   {
     id: 1,
@@ -100,27 +263,51 @@ const TESTIMONIALS = [
   { name: "Kavita Joshi", text: "Highly recommend for all diagnostic needs.", rating: 5 },
 ];
 
+// ── Animation Variants ─────────────────────────────────────────────────────
+const fadeInUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+};
+
+const staggerChildren = {
+  visible: { transition: { staggerChildren: 0.12 } },
+};
+
 // ────────────────────────────────────────────────────────────────────────────
 
 export default function Home() {
-  const [heroIndex, setHeroIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const location = useLocation();
 
+  // Smooth scroll to top or anchor on navigation
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (location.hash) {
+      const element = document.querySelector(location.hash);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [location]);
 
+  const [heroIndex, setHeroIndex] = React.useState(0);
+
+  React.useEffect(() => {
     const interval = setInterval(() => {
       setHeroIndex((prev) => (prev + 1) % HERO_IMAGES.length);
     }, 6000);
-
     return () => clearInterval(interval);
   }, []);
 
   return (
     <div className="min-h-screen bg-white">
-
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-blue-50 via-white to-teal-50 pt-16 lg:pt-20 pb-12 lg:pb-20 overflow-hidden">
+      {/* ── Hero Section (reduced top padding) ──────────────────────────────── */}
+      <motion.section
+        initial="hidden"
+        animate="visible"
+        variants={fadeInUp}
+        className="relative bg-gradient-to-br from-blue-50 via-white to-teal-50 pt-8 lg:pt-12 pb-12 lg:pb-20 overflow-hidden"
+      >
         <div className="absolute inset-0 opacity-5 pointer-events-none">
           <div className="absolute top-20 left-10 w-64 h-64 bg-[#0A7DCF] rounded-full blur-3xl" />
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#0EB39C] rounded-full blur-3xl" />
@@ -130,10 +317,16 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Left - Text */}
             <div className="text-center lg:text-left">
-              <div className="inline-flex items-center space-x-2 px-4 py-2 bg-[#0A7DCF] bg-opacity-10 rounded-full mb-4 lg:mb-6">
+              {/* Badge - now much closer to top */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2 }}
+                className="inline-flex items-center space-x-2 px-4 py-2 bg-[#0A7DCF] bg-opacity-10 rounded-full mb-4 lg:mb-5"
+              >
                 <Award className="w-5 h-5 text-[#0A7DCF]" />
                 <span className="text-sm font-semibold text-[#0A7DCF]">NABL Certified Lab</span>
-              </div>
+              </motion.div>
 
               <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-4 lg:mb-6 leading-tight">
                 Your Wellness Partner for <span className="text-[#0A7DCF]">Accurate Diagnostics</span>
@@ -143,32 +336,32 @@ export default function Home() {
                 {HERO_DESCRIPTION}
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-3 sm:space-y-0 sm:space-x-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
                 <Link
                   to="/packages#top"
-                  className="bg-[#0A7DCF] text-white px-8 py-4 rounded-lg font-semibold flex items-center justify-center hover:bg-blue-700 transition"
+                  className="bg-[#0A7DCF] text-white px-8 py-4 rounded-lg font-semibold flex items-center justify-center hover:bg-blue-700 transition w-full sm:w-auto"
                 >
                   <Calendar className="w-5 h-5 mr-2" /> Book Appointment
                 </Link>
                 <button
                   onClick={() => window.location.href = "tel:+919876543210"}
-                  className="border-2 border-[#0A7DCF] text-[#0A7DCF] px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition flex items-center justify-center"
+                  className="border-2 border-[#0A7DCF] text-[#0A7DCF] px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition flex items-center justify-center w-full sm:w-auto"
                 >
                   <Phone className="w-5 h-5 mr-2" /> Call: +91 9876543210
                 </button>
               </div>
 
-              <div className="flex items-center justify-center lg:justify-start space-x-6 mt-8">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-6 mt-8">
                 <div className="text-center">
                   <div className="text-2xl md:text-3xl font-bold text-[#0A7DCF]">50K+</div>
                   <div className="text-xs md:text-sm text-gray-600">Happy Patients</div>
                 </div>
-                <div className="w-px h-12 bg-gray-300"></div>
+                <div className="w-px h-12 bg-gray-300 hidden sm:block" />
                 <div className="text-center">
                   <div className="text-2xl md:text-3xl font-bold text-[#0EB39C]">500+</div>
                   <div className="text-xs md:text-sm text-gray-600">Tests Available</div>
                 </div>
-                <div className="w-px h-12 bg-gray-300"></div>
+                <div className="w-px h-12 bg-gray-300 hidden sm:block" />
                 <div className="text-center">
                   <div className="text-2xl md:text-3xl font-bold text-[#0A7DCF]">24/7</div>
                   <div className="text-xs md:text-sm text-gray-600">Support</div>
@@ -177,7 +370,12 @@ export default function Home() {
             </div>
 
             {/* Right - Image + Badges */}
-            <div className="relative mt-8 lg:mt-0">
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.3, duration: 0.8 }}
+              className="relative mt-8 lg:mt-0"
+            >
               <div className="relative rounded-2xl overflow-hidden shadow-2xl">
                 <img
                   key={heroIndex}
@@ -216,49 +414,56 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* ── Popular Health Packages ──────────────────────────────────────────── */}
-      <section className="py-16 lg:py-20 bg-white">
+      {/* ── Popular Health Packages (fixed Popular badge overlap) ─────────────── */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={staggerChildren}
+        className="py-16 lg:py-20 bg-white"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl lg:text-5xl font-bold text-center mb-4">Popular Health Packages</h2>
           <p className="text-center text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
             Choose from our carefully curated diagnostic packages designed for comprehensive health monitoring and early detection
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
             {PACKAGES.map((pkg) => (
-              <div
+              <motion.div
                 key={pkg.id}
-                className={`relative bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 min-h-[340px] flex flex-col ${
+                variants={fadeInUp}
+                className={`relative bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 min-h-[320px] flex flex-col ${
                   pkg.popular ? 'border-teal-200 bg-teal-50/20' : ''
                 }`}
               >
                 {pkg.popular && (
-                  <div className="absolute top-4 right-4 z-10">
-                    <span className="bg-teal-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                  <div className="absolute top-3 right-3 z-10">
+                    <span className="bg-teal-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm">
                       Popular
                     </span>
                   </div>
                 )}
 
-                <div className="p-6 lg:p-7 flex flex-col flex-grow">
-                  <h3 className="text-lg lg:text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+                <div className="p-5 lg:p-6 flex flex-col flex-grow pt-10 lg:pt-12">
+                  <h3 className="text-lg lg:text-xl font-bold text-gray-900 mb-2 line-clamp-2">
                     {pkg.name}
                   </h3>
-                  <p className="text-sm lg:text-base text-gray-600 mb-4 flex-grow">
+                  <p className="text-sm lg:text-base text-gray-600 mb-4 flex-grow line-clamp-3">
                     {pkg.description}
                   </p>
 
                   <div className="flex items-center justify-between mb-4">
                     <div>
-                      <span className="text-2xl lg:text-3xl font-bold text-[#0A7DCF]">
+                      <span className="text-xl lg:text-2xl font-bold text-[#0A7DCF]">
                         ₹{pkg.price.toLocaleString()}
                       </span>
-                      <span className="text-xs lg:text-sm text-gray-500 line-through ml-2">
+                      <span className="text-sm lg:text-base text-gray-500 line-through ml-2">
                         ₹{pkg.originalPrice.toLocaleString()}
                       </span>
                     </div>
@@ -281,14 +486,20 @@ export default function Home() {
                     Book Now
                   </Link>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── Why Choose Us ─────────────────────────────────────────────────────── */}
-      <section className="py-16 lg:py-20 bg-gray-50">
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={staggerChildren}
+        className="py-16 lg:py-20 bg-gray-50"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl lg:text-5xl font-bold text-center mb-12">Your Trusted Healthcare Partner</h2>
           <p className="text-center text-lg text-gray-600 mb-16 max-w-3xl mx-auto">
@@ -297,8 +508,9 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {FEATURES.map((f, i) => (
-              <div
+              <motion.div
                 key={i}
+                variants={fadeInUp}
                 className="bg-white rounded-2xl p-6 lg:p-8 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="w-14 h-14 rounded-xl bg-blue-100 flex items-center justify-center mb-5">
@@ -306,14 +518,20 @@ export default function Home() {
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{f.title}</h3>
                 <p className="text-gray-600 leading-relaxed">{f.desc}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── How It Works ──────────────────────────────────────────────────────── */}
-      <section className="py-16 lg:py-20 bg-white">
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={staggerChildren}
+        className="py-16 lg:py-20 bg-white"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">How It Works</h2>
@@ -324,7 +542,11 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {STEPS.map((step, index) => (
-              <div key={index} className="relative">
+              <motion.div
+                key={index}
+                variants={fadeInUp}
+                className="relative"
+              >
                 <div className="bg-white rounded-2xl p-6 lg:p-8 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 text-center">
                   <div className="relative inline-block mb-6">
                     <div
@@ -344,14 +566,19 @@ export default function Home() {
                   <h3 className="text-xl font-bold text-gray-900 mb-3">{step.title}</h3>
                   <p className="text-gray-600 leading-relaxed">{step.desc}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── Testimonials ──────────────────────────────────────────────────────── */}
-      <section className="py-16 lg:py-20 bg-gray-50 overflow-hidden">
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+        className="py-16 lg:py-20 bg-gray-50 overflow-hidden"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">What Our Patients Say</h2>
@@ -360,17 +587,14 @@ export default function Home() {
             </p>
           </div>
 
-          <div
-            className="relative"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setTimeout(() => setIsPaused(false), 2500)}
-            onTouchStart={() => setIsPaused(true)}
-            onTouchEnd={() => setTimeout(() => setIsPaused(false), 2500)}
-          >
+          <div className="relative overflow-hidden">
             <div className="flex animate-marquee gap-6 py-4">
               {TESTIMONIALS.concat(TESTIMONIALS).map((t, i) => (
-                <div
+                <motion.div
                   key={i}
+                  initial={{ opacity: 0, x: 100 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.8, delay: i * 0.1 }}
                   className="flex-shrink-0 w-80 bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-all duration-300"
                 >
                   <div className="flex justify-center mb-4">
@@ -382,12 +606,12 @@ export default function Home() {
                   </div>
                   <p className="text-gray-700 italic mb-4 line-clamp-4">"{t.text}"</p>
                   <p className="text-right font-semibold text-gray-900">{t.name}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

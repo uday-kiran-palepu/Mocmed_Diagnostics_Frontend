@@ -26,6 +26,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetOtp from "./pages/ResetOtp";
 import NewPassword from "./pages/NewPassword";
 import PatientUploads from "./pages/PatientUploads";
+import PatientDetails from './pages/PatientDetails'; // ← NEW IMPORT ADDED HERE
 
 
 function App() {
@@ -47,6 +48,8 @@ function App() {
               <Route path="/packages" element={<Packages />} />
               <Route path="/custom-package" element={<CustomPackage />} />
               <Route path="/upload" element={<UploadDocuments />} />
+              <Route path="/patient-details" element={<PatientDetails />} /> {/* ← NEW ROUTE ADDED HERE */}
+
               <Route
   path="/profile"
   element={

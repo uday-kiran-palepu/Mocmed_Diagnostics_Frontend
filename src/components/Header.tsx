@@ -14,7 +14,7 @@ const Header = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const { cartCount, openCart } = useCart();
+  // const { cartCount, openCart } = useCart();
   const { isLoggedIn, role, logoutUser, user } = useAuth();
 
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -86,7 +86,7 @@ const Header = () => {
             ))}
 
             {/* Cart */}
-            <button
+            {/* <button
               onClick={openCart}
               className="relative p-2 text-gray-700 hover:text-[#0A7DCF]"
             >
@@ -96,7 +96,7 @@ const Header = () => {
                   {cartCount}
                 </span>
               )}
-            </button>
+            </button> */}
 
             {/* Profile Dropdown */}
             {isLoggedIn ? (
